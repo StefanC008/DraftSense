@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DraftSense - Pro Esports Assistant</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="app-header">
+        <div class="logo-container">
+            <span class="logo-icon">❖</span>
+            <h1>DRAFT<span class="text-accent">SENSE</span> <span class="version-tag">v1.0</span></h1>
+        </div>
+        
+        <div class="win-predictor-container">
+            <div class="win-labels">
+                <span class="blue-label" id="blue-win-txt">BLUE: 50.0%</span>
+                <span class="pred-title">WIN PROBABILITY</span>
+                <span class="red-label" id="red-win-txt">RED: 50.0%</span>
+            </div>
+            <div class="win-bar-wrapper">
+                <div class="win-bar blue-fill" id="blue-win-fill" style="width: 50%;"></div>
+                <div class="win-bar red-fill" id="red-win-fill" style="width: 50%;"></div>
+            </div>
+        </div>
+
+        <div class="patch-selector">
+            <label>DATABASE:</label>
+            <select id="patch-select"><option>Global Roster (168+)</option></select>
+        </div>
+    </header>
+
+    <main class="dashboard-grid">
+        <section class="team-panel blue-side">
+            <h2 class="side-title">BLUE SIDE</h2>
+            <div class="bans-row" id="blue-bans"></div>
+            <div class="picks-column" id="blue-picks"></div>
+        </section>
+
+        <section class="center-panel">
+            <div class="status-banner" id="status-banner">
+                <div class="phase-title" id="current-phase-txt">PHASE 1: BANS</div>
+                <div class="turn-instruction" id="turn-instruction">BLUE SIDE BANNING</div>
+            </div>
+
+            <div class="champion-explorer">
+                <div class="ai-inline-panel" id="ai-inline-panel">
+                    <h3 id="ai-suggestion-title">SUGGESTED PICKS</h3>
+                    <div class="inline-suggestions" id="inline-suggestions">
+                        </div>
+                </div>
+
+                <div class="filter-bar">
+                    <input type="text" id="champ-search" placeholder="Search champions...">
+                    <div class="role-filters">
+                        <button class="role-btn active" data-role="all">ALL</button>
+                        <button class="role-btn" data-role="Top">TOP</button>
+                        <button class="role-btn" data-role="Jungle">JG</button>
+                        <button class="role-btn" data-role="Mid">MID</button>
+                        <button class="role-btn" data-role="ADC">ADC</button>
+                        <button class="role-btn" data-role="Support">SUP</button>
+                    </div>
+                </div>
+                <div class="champion-grid" id="champ-grid"></div>
+            </div>
+
+            <button class="action-btn locked" id="lock-btn" disabled>LOCK SELECTION</button>
+        </section>
+
+        <section class="team-panel red-side">
+            <h2 class="side-title">RED SIDE</h2>
+            <div class="bans-row" id="red-bans"></div>
+            <div class="picks-column" id="red-picks"></div>
+        </section>
+
+        <section class="analysis-panel">
+            <div class="panel-section composition-rating">
+                <h3>BLUE METRICS (LIVE)</h3>
+                <div class="metric-bars">
+                    <div class="metric-row">
+                        <span>Engage</span>
+                        <div class="progress-bar"><div class="fill" id="metric-engage" style="width: 0%"></div></div>
+                    </div>
+                    <div class="metric-row">
+                        <span>Scaling</span>
+                        <div class="progress-bar"><div class="fill" id="metric-scaling" style="width: 0%"></div></div>
+                    </div>
+                    <div class="metric-row">
+                        <span>Early Game</span>
+                        <div class="progress-bar"><div class="fill" id="metric-early" style="width: 0%"></div></div>
+                    </div>
+                    <div class="metric-row">
+                        <span>Teamfight</span>
+                        <div class="progress-bar"><div class="fill" id="metric-teamfight" style="width: 0%"></div></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel-section coach-mode">
+                <h3>SMART COACH STRATEGY</h3>
+                <div id="coach-analysis" class="coach-text">
+                    Awaiting draft progression...
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
